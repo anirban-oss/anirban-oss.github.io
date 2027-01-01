@@ -11,9 +11,22 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.6}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--accent);outline-offset:5px}a:hover{color:var(--accent)}.wrap{max-width:1180px;margin:auto;padding:0 40px}.mast{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:25px 0;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:-.04em;font-size:23px}.brand span{color:var(--accent)}.nav{display:flex;gap:26px;align-items:center;font-size:14px;font-weight:600}.hero{display:grid;grid-template-columns:1.8fr 1fr;gap:60px;align-items:center;padding:92px 0 78px;border-bottom:1px solid var(--line)}.label{font-size:11px;text-transform:uppercase;letter-spacing:.17em;font-weight:750;color:var(--accent);margin-bottom:17px}.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(56px,8vw,100px);line-height:.96;letter-spacing:-.07em;margin:0 0 30px}.hero p{max-width:590px;font-size:20px;color:var(--muted);line-height:1.6;margin:0 0 28px}.cta{display:inline-flex;align-items:center;gap:12px;background:var(--dark);color:var(--white);padding:13px 19px;border-radius:3px;font-size:14px;font-weight:650}.cta:hover{background:var(--accent);color:#fff}.portrait{margin:0;position:relative;aspect-ratio:4/5;min-height:280px;overflow:hidden;background:var(--dark);display:flex;align-items:center;justify-content:center}.portrait img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;filter:saturate(.7)}.portrait .monogram{font-family:Georgia,serif;font-size:100px;color:#d6e0d4;letter-spacing:-.08em}.caption{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;padding-top:12px}.section{padding:64px 0;border-bottom:1px solid var(--line);scroll-margin-top:24px}.heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:32px}.heading h2{font-family:Georgia,serif;font-size:42px;font-weight:400;line-height:1.15;letter-spacing:-.045em;margin:0}.heading .label{margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:25px 23px 28px;background:var(--white);border:1px solid var(--line);min-height:210px;display:flex;flex-direction:column;justify-content:space-between}.num{font-family:Georgia,serif;font-size:17px;color:var(--accent)}.card h3{font-family:Georgia,serif;font-size:27px;line-height:1.2;font-weight:400;letter-spacing:-.035em;margin:18px 0 12px}.card p{color:var(--muted);font-size:15px;margin:0}.worklist{border-top:1px solid var(--line)}.work{display:grid;grid-template-columns:1fr 2fr auto;gap:25px;align-items:center;border-bottom:1px solid var(--line);padding:20px 0}.work .type{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.work strong{font-size:18px;font-weight:600}.arrow{font-size:21px;color:var(--accent)}.statement{display:grid;grid-template-columns:1fr 1.6fr;gap:40px}.statement p{font-family:Georgia,serif;font-size:30px;line-height:1.4;letter-spacing:-.025em;margin:0}.foot{padding:34px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--muted);font-size:13px}.foot a{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:800px){.wrap{padding:0 24px}.hero{grid-template-columns:1fr;gap:30px;padding:57px 0 50px}.hero h1{font-size:clamp(50px,13vw,78px)}.hero p{font-size:18px}.portrait{aspect-ratio:1.2;min-height:220px;max-height:400px}.cards{grid-template-columns:1fr}.card{min-height:150px}.heading h2{font-size:33px}.statement{grid-template-columns:1fr;gap:20px}.statement p{font-size:25px}.section{padding:44px 0}.work{grid-template-columns:1fr auto;gap:4px 12px}.work .type{grid-column:1 / -1}.nav{gap:15px;font-size:12px}.mast{gap:10px}.brand{font-size:20px}.foot{align-items:start;flex-direction:column;gap:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* A tiny road trip through the page; native scrolling remains untouched. */
+.scroll-road{position:fixed;right:17px;top:19vh;bottom:12vh;width:38px;z-index:20;pointer-events:none;contain:layout paint}
+.road-track{position:absolute;top:20px;bottom:40px;left:9px;right:9px;background:linear-gradient(90deg,#dad6c9 0 2px,#35443e 2px calc(100% - 2px),#dad6c9 calc(100% - 2px));border-radius:12px;box-shadow:0 0 0 1px rgba(44,59,48,.13);overflow:hidden}
+.road-track::after{content:"";position:absolute;left:calc(50% - 1px);top:6px;bottom:6px;width:2px;background:repeating-linear-gradient(to bottom,#f4f1e6 0 9px,transparent 9px 19px);opacity:.7}
+.road-car{position:absolute;top:0;left:50%;width:30px;height:43px;transform:translateX(-50%);filter:drop-shadow(0 3px 3px #171c1855);z-index:2}
+.road-meter{position:absolute;bottom:3px;right:0;left:0;text-align:center;font:700 10px/1.2 system-ui,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+.road-label{position:absolute;top:1px;left:0;right:0;text-align:center;font:800 8px/1.2 system-ui,sans-serif;letter-spacing:.1em;color:var(--accent)}
+@media(min-width:801px) and (max-width:1280px){.wrap{padding-right:62px}}
+@media(max-width:800px){.scroll-road{width:17px;right:2px;top:23vh;bottom:15vh;opacity:.85}.road-track{left:3px;right:3px;top:20px;bottom:28px}.road-car{width:19px;height:27px}.road-meter{font-size:8px;bottom:0}.road-label{display:none}.road-track::after{width:1px;left:50%}}
+@media(prefers-reduced-motion:reduce){.road-car{display:none}.road-track{background:#d4d1c5}.road-track::after{display:none}}
+
 </style>
 </head>
 <body>
+<aside class="scroll-road" aria-hidden="true"><span class="road-label">TRIP</span><div class="road-track" id="scroll-road-track"><svg class="road-car" id="scroll-road-car" viewBox="0 0 30 43" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="8" width="5" height="10" rx="2" fill="#191e1c"/><rect x="25" y="8" width="5" height="10" rx="2" fill="#191e1c"/><rect x="0" y="26" width="5" height="10" rx="2" fill="#191e1c"/><rect x="25" y="26" width="5" height="10" rx="2" fill="#191e1c"/><path d="M7 2Q15 -1 23 2L26 9V34Q26 40 22 41H8Q4 40 4 34V9Z" fill="#af4b36" stroke="#f3e4c5" stroke-width="1.6"/><path d="M8 11Q15 7 22 11L21 18H9Z" fill="#243d3b"/><path d="M10 24H20L22 32H8Z" fill="#243d3b"/><path d="M14 2H16V40H14Z" fill="#efe5d0" opacity=".85"/><rect x="7" y="3" width="5" height="3" rx="1" fill="#f9edc6"/><rect x="18" y="3" width="5" height="3" rx="1" fill="#f9edc6"/><rect x="7" y="36" width="5" height="3" rx="1" fill="#ffb17f"/><rect x="18" y="36" width="5" height="3" rx="1" fill="#ffb17f"/></svg></div><span class="road-meter" id="scroll-road-meter">0%</span></aside>
 <div class="wrap">
 <header class="mast"><a class="brand" href="#top" aria-label="Anirban Chatterjee home">AC<span>.</span></a><nav class="nav" aria-label="Main navigation"><a href="#about">About</a><a href="#interests">Interests</a><a href="#projects">Projects</a><a href="https://github.com/anirban-oss">GitHub ↗</a></nav></header>
 <main id="top">
@@ -24,5 +37,24 @@
 </main>
 <footer class="foot"><span>© 2027 Anirban Chatterjee</span><a href="https://github.com/anirban-oss">Find me on GitHub ↗</a></footer>
 </div>
+<script>
+(function(){
+  const track=document.getElementById('scroll-road-track'), car=document.getElementById('scroll-road-car'), meter=document.getElementById('scroll-road-meter');
+  let scheduled=false;
+  function draw(){
+    scheduled=false;
+    const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+    const progress=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    const roadDistance=Math.max(0,track.clientHeight-car.getBoundingClientRect().height);
+    car.style.top=(progress*roadDistance)+'px';
+    meter.textContent=Math.round(progress*100)+'%';
+  }
+  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(draw);}}
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule);
+  window.addEventListener('load',schedule);
+  schedule();
+})();
+</script>
 </body>
 </html>
