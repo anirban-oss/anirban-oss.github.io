@@ -12,21 +12,29 @@
 @media(max-width:800px){.wrap{padding:0 24px}.hero{grid-template-columns:1fr;gap:30px;padding:57px 0 50px}.hero h1{font-size:clamp(50px,13vw,78px)}.hero p{font-size:18px}.portrait{aspect-ratio:1.2;min-height:220px;max-height:400px}.cards{grid-template-columns:1fr}.card{min-height:150px}.heading h2{font-size:33px}.statement{grid-template-columns:1fr;gap:20px}.statement p{font-size:25px}.section{padding:44px 0}.work{grid-template-columns:1fr auto;gap:4px 12px}.work .type{grid-column:1 / -1}.nav{gap:15px;font-size:12px}.mast{gap:10px}.brand{font-size:20px}.foot{align-items:start;flex-direction:column;gap:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* A tiny road trip through the page; native scrolling remains untouched. */
-.scroll-road{position:fixed;right:17px;top:19vh;bottom:12vh;width:38px;z-index:20;pointer-events:none;contain:layout paint}
-.road-track{position:absolute;top:20px;bottom:40px;left:9px;right:9px;background:linear-gradient(90deg,#dad6c9 0 2px,#35443e 2px calc(100% - 2px),#dad6c9 calc(100% - 2px));border-radius:12px;box-shadow:0 0 0 1px rgba(44,59,48,.13);overflow:visible}
-.road-track::after{content:"";position:absolute;left:calc(50% - 1px);top:6px;bottom:6px;width:2px;background:repeating-linear-gradient(to bottom,#f4f1e6 0 9px,transparent 9px 19px);opacity:.7}
-.road-car{position:absolute;top:0;left:50%;width:30px;height:43px;transform:translateX(-50%);filter:drop-shadow(0 3px 3px #171c1855);z-index:2}
-.road-meter{position:absolute;bottom:3px;right:0;left:0;text-align:center;font:700 10px/1.2 system-ui,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
-.road-label{position:absolute;top:1px;left:0;right:0;text-align:center;font:800 8px/1.2 system-ui,sans-serif;letter-spacing:.1em;color:var(--accent)}
-@media(min-width:801px) and (max-width:1280px){.wrap{padding-right:62px}}
-@media(max-width:800px){.scroll-road{width:17px;right:2px;top:23vh;bottom:15vh;opacity:.85}.road-track{left:3px;right:3px;top:20px;bottom:28px}.road-car{width:19px;height:27px}.road-meter{font-size:8px;bottom:0}.road-label{display:none}.road-track::after{width:1px;left:50%}}
-@media(prefers-reduced-motion:reduce){.road-car{transition:none}}
-
+/* A playful Chiron cursor; all links and normal scrolling still work. */
+.chiron-car{position:fixed;top:0;left:0;width:46px;height:78px;z-index:99;pointer-events:none;will-change:transform;transform-origin:center;filter:drop-shadow(0 4px 4px #17242155);opacity:1}
+.chiron-car[hidden]{display:none}
+.chiron-switch{position:fixed;z-index:100;right:14px;bottom:14px;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:999px;padding:7px 11px;font:600 10px/1.3 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 7px #00000012}
+.chiron-switch:hover{border-color:var(--accent);color:var(--accent)}.chiron-switch:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:600px){.chiron-car{width:32px;height:54px}.chiron-switch{right:8px;bottom:8px;font-size:9px}}
 </style>
 </head>
 <body>
-<aside class="scroll-road" aria-hidden="true"><span class="road-label">TRIP</span><div class="road-track" id="scroll-road-track"><svg class="road-car" id="scroll-road-car" viewBox="0 0 30 43" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="8" width="5" height="10" rx="2" fill="#191e1c"/><rect x="25" y="8" width="5" height="10" rx="2" fill="#191e1c"/><rect x="0" y="26" width="5" height="10" rx="2" fill="#191e1c"/><rect x="25" y="26" width="5" height="10" rx="2" fill="#191e1c"/><path d="M7 2Q15 -1 23 2L26 9V34Q26 40 22 41H8Q4 40 4 34V9Z" fill="#af4b36" stroke="#f3e4c5" stroke-width="1.6"/><path d="M8 11Q15 7 22 11L21 18H9Z" fill="#243d3b"/><path d="M10 24H20L22 32H8Z" fill="#243d3b"/><path d="M14 2H16V40H14Z" fill="#efe5d0" opacity=".85"/><rect x="7" y="3" width="5" height="3" rx="1" fill="#f9edc6"/><rect x="18" y="3" width="5" height="3" rx="1" fill="#f9edc6"/><rect x="7" y="36" width="5" height="3" rx="1" fill="#ffb17f"/><rect x="18" y="36" width="5" height="3" rx="1" fill="#ffb17f"/></svg></div><span class="road-meter" id="scroll-road-meter">0%</span></aside>
+<div class="chiron-car" id="chiron-car" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 82" width="100%" height="100%">
+<defs><linearGradient id="chiron-blue" x1="0" x2="1"><stop stop-color="#1144eb"/><stop offset=".5" stop-color="#399bff"/><stop offset="1" stop-color="#103fa1"/></linearGradient><linearGradient id="chiron-glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#567481"/><stop offset="1" stop-color="#101a20"/></linearGradient></defs>
+<rect x="2" y="13" width="7" height="16" rx="3" fill="#11171b"/><rect x="39" y="13" width="7" height="16" rx="3" fill="#11171b"/><rect x="2" y="53" width="7" height="17" rx="3" fill="#11171b"/><rect x="39" y="53" width="7" height="17" rx="3" fill="#11171b"/>
+<path d="M24 1Q11 1 7 9Q3 19 5 28L8 43L4 58Q3 70 10 78Q24 83 38 78Q45 70 44 58L40 43L43 28Q45 19 41 9Q37 1 24 1Z" fill="url(#chiron-blue)" stroke="#081e54" stroke-width="1.1"/>
+<path d="M24 4Q15 6 14 18L11 28Q10 34 13 37L11 53Q12 67 19 72H29Q36 67 37 53L35 37Q38 34 37 28L34 18Q33 6 24 4Z" fill="#151c22"/>
+<path d="M12 27Q24 20 36 27L33 38Q24 36 15 38Z" fill="url(#chiron-glass)" stroke="#44606f" stroke-width=".7"/>
+<path d="M15 52Q24 55 33 52L35 63Q24 68 13 63Z" fill="url(#chiron-glass)"/>
+<path d="M14 30Q9 45 15 56M34 30Q39 45 33 56" fill="none" stroke="#b2dcff" stroke-width="1.3"/>
+<path d="M19 7Q24 4 29 7L28 15Q24 18 20 15Z" fill="#11171b" stroke="#b3c7d8" stroke-width="1.1"/>
+<g fill="#ecf8ff"><rect x="8" y="10" width="3" height="4" rx="1"/><rect x="12" y="10" width="3" height="4" rx="1"/><rect x="33" y="10" width="3" height="4" rx="1"/><rect x="37" y="10" width="3" height="4" rx="1"/></g>
+<path d="M8 73Q24 78 40 73" fill="none" stroke="#ff453b" stroke-width="2.5" stroke-linecap="round"/><path d="M17 79H31" stroke="#0a1118" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+<button class="chiron-switch" type="button" id="chiron-switch" aria-pressed="true" title="Toggle the interactive car">🏎 Chiron cursor · on</button>
 <div class="wrap">
 <header class="mast"><a class="brand" href="#top" aria-label="Anirban Chatterjee home">AC<span>.</span></a><nav class="nav" aria-label="Main navigation"><a href="#about">About</a><a href="#interests">Interests</a><a href="#projects">Projects</a><a href="https://github.com/anirban-oss">GitHub ↗</a></nav></header>
 <main id="top">
@@ -39,21 +47,38 @@
 </div>
 <script>
 (function(){
-  const track=document.getElementById('scroll-road-track'), car=document.getElementById('scroll-road-car'), meter=document.getElementById('scroll-road-meter');
-  let scheduled=false;
-  function draw(){
-    scheduled=false;
-    const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
-    const progress=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
-    const roadDistance=Math.max(0,track.clientHeight-car.getBoundingClientRect().height);
-    car.style.top=(progress*roadDistance)+'px';
-    meter.textContent=Math.round(progress*100)+'%';
-  }
-  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(draw);}}
-  window.addEventListener('scroll',schedule,{passive:true});
-  window.addEventListener('resize',schedule);
-  window.addEventListener('load',schedule);
-  schedule();
+ const car=document.getElementById('chiron-car'), button=document.getElementById('chiron-switch');
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let enabled=true, x=window.innerWidth*.83, y=window.innerHeight*.52, targetX=x,targetY=y, heading=0, desiredHeading=0, raf=0, racing=false;
+ const clamp=(v,min,max)=>Math.min(Math.max(v,min),Math.max(min,max));
+ function bounds(px,py){return [clamp(px,car.offsetWidth/2,window.innerWidth-car.offsetWidth/2),clamp(py,car.offsetHeight/2,window.innerHeight-car.offsetHeight/2)];}
+ function draw(){car.style.transform='translate3d('+ (x-car.offsetWidth/2)+'px,'+(y-car.offsetHeight/2)+'px,0) rotate('+heading+'deg)';}
+ function animate(){
+   raf=0;if(!enabled)return;const dx=targetX-x,dy=targetY-y;
+   if(!racing&&Math.hypot(dx,dy)>4){desiredHeading=Math.atan2(dy,dx)*180/Math.PI+90;}
+   let delta=((desiredHeading-heading+540)%360)-180;
+   if(reduce.matches){x=targetX;y=targetY;heading=desiredHeading;}else{x+=dx*.18;y+=dy*.18;heading+=delta*.2;}
+   const moving=Math.hypot(dx,dy)>.6||Math.abs(delta)>.7;
+   if(!moving){x=targetX;y=targetY;heading=desiredHeading;racing=false;}
+   draw();if(moving&&!reduce.matches)raf=requestAnimationFrame(animate);
+ }
+ function requestFrame(){if(!raf)raf=requestAnimationFrame(animate);}
+ function point(event){if(!enabled)return;racing=false;[targetX,targetY]=bounds(event.clientX,event.clientY);requestFrame();}
+ function drive(down){
+   if(!enabled)return;racing=true;desiredHeading=down?180:0;
+   [targetX,targetY]=bounds(x,down?window.innerHeight-car.offsetHeight/2-8:car.offsetHeight/2+8);
+   requestFrame();
+ }
+ window.addEventListener('pointermove',point,{passive:true});
+ window.addEventListener('pointerdown',point,{passive:true});
+ window.addEventListener('keydown',event=>{
+   if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||event.target.closest?.('input,textarea,select,[contenteditable=true]'))return;
+   if(event.key==='PageDown')drive(true);
+   if(event.key==='PageUp')drive(false);
+ });
+ window.addEventListener('resize',()=>{[targetX,targetY]=bounds(targetX,targetY);[x,y]=bounds(x,y);requestFrame();});
+ button.addEventListener('click',()=>{enabled=!enabled;car.hidden=!enabled;button.setAttribute('aria-pressed',String(enabled));button.textContent=enabled?'🏎 Chiron cursor · on':'🏎 Chiron cursor · off';if(enabled){requestFrame();}else if(raf){cancelAnimationFrame(raf);raf=0;}});
+ [x,y]=bounds(x,y);targetX=x;targetY=y;draw();
 })();
 </script>
 </body>
