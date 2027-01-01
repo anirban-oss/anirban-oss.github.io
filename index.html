@@ -14,14 +14,14 @@
 
 /* A tiny road trip through the page; native scrolling remains untouched. */
 .scroll-road{position:fixed;right:17px;top:19vh;bottom:12vh;width:38px;z-index:20;pointer-events:none;contain:layout paint}
-.road-track{position:absolute;top:20px;bottom:40px;left:9px;right:9px;background:linear-gradient(90deg,#dad6c9 0 2px,#35443e 2px calc(100% - 2px),#dad6c9 calc(100% - 2px));border-radius:12px;box-shadow:0 0 0 1px rgba(44,59,48,.13);overflow:hidden}
+.road-track{position:absolute;top:20px;bottom:40px;left:9px;right:9px;background:linear-gradient(90deg,#dad6c9 0 2px,#35443e 2px calc(100% - 2px),#dad6c9 calc(100% - 2px));border-radius:12px;box-shadow:0 0 0 1px rgba(44,59,48,.13);overflow:visible}
 .road-track::after{content:"";position:absolute;left:calc(50% - 1px);top:6px;bottom:6px;width:2px;background:repeating-linear-gradient(to bottom,#f4f1e6 0 9px,transparent 9px 19px);opacity:.7}
 .road-car{position:absolute;top:0;left:50%;width:30px;height:43px;transform:translateX(-50%);filter:drop-shadow(0 3px 3px #171c1855);z-index:2}
 .road-meter{position:absolute;bottom:3px;right:0;left:0;text-align:center;font:700 10px/1.2 system-ui,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
 .road-label{position:absolute;top:1px;left:0;right:0;text-align:center;font:800 8px/1.2 system-ui,sans-serif;letter-spacing:.1em;color:var(--accent)}
 @media(min-width:801px) and (max-width:1280px){.wrap{padding-right:62px}}
 @media(max-width:800px){.scroll-road{width:17px;right:2px;top:23vh;bottom:15vh;opacity:.85}.road-track{left:3px;right:3px;top:20px;bottom:28px}.road-car{width:19px;height:27px}.road-meter{font-size:8px;bottom:0}.road-label{display:none}.road-track::after{width:1px;left:50%}}
-@media(prefers-reduced-motion:reduce){.road-car{display:none}.road-track{background:#d4d1c5}.road-track::after{display:none}}
+@media(prefers-reduced-motion:reduce){.road-car{transition:none}}
 
 </style>
 </head>
